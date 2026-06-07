@@ -1,0 +1,46 @@
+# Gradle and build outputs
+**/.gradle/
+**/build/
+**/out/
+
+# Java and Spring runtime files
+*.class
+*.log
+*.pid
+*.pid.lock
+*.seed
+hs_err_pid*
+replay_pid*
+
+# IntelliJ and VS Code
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse and STS
+.classpath
+.project
+.settings/
+.sts4-cache/
+.factorypath
+.apt_generated
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Common temp files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# Keep Gradle wrapper JARs tracked
+!**/gradle/wrapper/gradle-wrapper.jar
+
