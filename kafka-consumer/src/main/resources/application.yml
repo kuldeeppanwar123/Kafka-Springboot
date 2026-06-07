@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: kafka-consumer
+
+  cloud:
+    function:
+      definition: consumeRiderLocation;consumeRiderStatus
+    stream:
+      function:
+        definition: consumeRiderLocation;consumeRiderStatus
+      bindings:
+        consumeRiderLocation-in-0:
+          destination: rider-location-topic-2
+          content-type: application/json
+          group: rider-group
+        consumeRiderStatus-in-0:
+          destination: rider-status-topic-2
+          content-type: text/plain
+          group: rider-group
+    kafka:
+      binder:
+        brokers: localhost:9092
+#  kafka:
+#    consumer:
+#      bootstrap-servers: localhost:9092
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+#      properties:
+#        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+#        spring.json.trusted.packages: "com.learn.*"
+#        spring.json.value.default.type: com.learn.kafka_consumer.RiderLocation
+server:
+  port: 8082
